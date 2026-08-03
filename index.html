@@ -279,7 +279,7 @@
     .insight-card strong { display:block; font-size:.72rem; color:var(--cyan); }
     .insight-card p { margin:5px 0 0; color:#b8ccdf; font-size:.66rem; line-height:1.42; }
 
-    .charts { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:12px; margin-top:12px; }
+    .charts { display:grid; grid-template-columns:1.35fr 1fr; gap:12px; margin-top:12px; }
     .chart-card { border:1px solid var(--line); border-radius:18px; background:rgba(13,28,48,.88); overflow:hidden; box-shadow:0 15px 42px rgba(0,0,0,.18); }
     .chart-head { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; padding:12px 13px 8px; }
     .chart-title { font-size:.8rem; font-weight:900; }
@@ -288,6 +288,8 @@
     .legend-dot { display:inline-flex; align-items:center; gap:4px; }
     .legend-dot::before { content:""; width:8px; height:3px; border-radius:999px; background:var(--dot); }
     canvas { display:block; width:100%; height:210px; background:rgba(3,13,24,.34); }
+    .frequency-card { margin-top:12px; }
+    .frequency-card canvas { height:180px; }
 
     .learning-footer { display:grid; grid-template-columns:1.2fr .8fr; gap:12px; margin-top:12px; }
     .equation-card, .cert-card { padding:16px; border:1px solid var(--line); border-radius:18px; background:rgba(13,28,48,.83); }
@@ -536,6 +538,17 @@
           </div>
         </div>
 
+        <article class="chart-card frequency-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title">Frequency response</div>
+              <div class="chart-sub">Frequency and protection limits · Hz</div>
+            </div>
+            <div class="chart-legend"><span class="legend-dot" style="--dot:#43d7ff">Frequency</span></div>
+          </div>
+          <canvas id="frequencyChart"></canvas>
+        </article>
+
         <div class="system-caption">
           <div class="caption-tile"><span>Physical inertia</span><strong id="physicalCaption">40.0 GW·s</strong></div>
           <div class="caption-tile"><span>Frequency reference</span><strong id="referenceCaption">Synchronous fleet</strong></div>
@@ -592,7 +605,6 @@
 
   <section class="charts">
     <article class="chart-card"><div class="chart-head"><div><div class="chart-title">Power balance</div><div class="chart-sub" id="powerChartSub">Generation and effective demand · MW</div></div><div class="chart-legend" id="powerLegend"></div></div><canvas id="powerChart"></canvas></article>
-    <article class="chart-card"><div class="chart-head"><div><div class="chart-title">Frequency response</div><div class="chart-sub">Frequency and protection limits · Hz</div></div><div class="chart-legend"><span class="legend-dot" style="--dot:#43d7ff">Frequency</span></div></div><canvas id="frequencyChart"></canvas></article>
     <article class="chart-card"><div class="chart-head"><div><div class="chart-title" id="resourceChartTitle">System resilience</div><div class="chart-sub" id="resourceChartSub">Physical inertial energy · GW·s</div></div><div class="chart-legend" id="resourceLegend"></div></div><canvas id="resourceChart"></canvas></article>
   </section>
 
